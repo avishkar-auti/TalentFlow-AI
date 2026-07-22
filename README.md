@@ -1,64 +1,137 @@
-# TalentFlow-AI — Production Ready 20-Agent Autonomous Recruitment & HR Platform
+# TalentFlow AI — Enterprise Multi-Agent Recruitment Operating System
 
-`TalentFlow-AI` is a next-generation autonomous multi-agent recruitment, interviewing, onboarding, and employee lifecycle management system powered by **FastAPI**, **SQLAlchemy**, **React**, **TypeScript**, **Tailwind CSS**, and **Groq LLM Reasoning** (`llama-3.3-70b-versatile`).
-
----
-
-## 🌟 Key Features & Highlights
-
-- **20 Specialized Autonomous Agents**:
-  - **Agent 1 — Job Understanding Agent**: Extracts skills, experience requirements, sub-domain embeddings.
-  - **Agent 2 — Job Posting Agent**: Automated job syndication across LinkedIn, Naukri, Indeed, and Career Portal.
-  - **Agent 3 — Resume Collection Agent**: Ingests resume files and logs audit trails in database.
-  - **Agent 4 — Resume Parsing Agent**: Converts resume text into structured JSON schemas.
-  - **Agent 5 — ATS Matching Agent**: Calculates skill overlap percentage & missing criteria score.
-  - **Agent 6 — Sub-domain Expert Agent ★**: Deep LLM domain reasoning to distinguish *Backend API Developers* from *Machine Learning Engineers* (preventing false skill matches even if both use Python).
-  - **Agent 7 — Experience Validation Agent**: Validates years of experience, cloud scale, and architecture exposure.
-  - **Agent 8 — Project Verification Agent**: Assesses project authenticity, complexity, and tech stack consistency.
-  - **Agent 9 — Ranking Agent**: Aggregates multi-modal scores into an overall candidate score (0–100).
-  - **Agent 10 — Interview Scheduler Agent**: Finds open interviewer slots and dispatches Google Meet/Teams invites.
-  - **Agent 11 — Interview AI Agent**: Generates candidate-tailored technical questions based on parsed tech stack.
-  - **Agent 12 — Coding Interview Agent**: Evaluates live coding submissions for correctness, time complexity, and clean code.
-  - **Agent 13 — Behavioral Agent**: Evaluates leadership, ownership, conflict resolution, and culture fit.
-  - **Agent 14 — Decision Agent**: Synthesizes end-to-end evaluation metrics into an executive verdict (HIRE / HOLD / REJECT).
-  - **Agent 15 — Offer Agent**: Generates formal offer letter with salary breakdown and benefits.
-  - **Agent 16 — KYC Agent**: Processes PAN, Passport, and degree documents via OCR.
-  - **Agent 17 — Background Verification Agent**: Executes background checks across employment and education records.
-  - **Agent 18 — Onboarding Agent**: Generates IT hardware shipping and workspace setup checklists.
-  - **Agent 19 — Access Management Agent**: Auto-provisions fine-grained RBAC access for GitHub, AWS, Jira, and databases.
-  - **Agent 20 — Employee AI Buddy Agent**: Post-onboarding 24/7 RAG assistant for employee HR & IT queries.
-
-- **Human-in-the-Loop Safeguard**:
-  AI never hires automatically. HR sees the AI Recommendation (e.g. `HIRE - 94% Confidence`) with detailed reasoning and clicks **Approve** or **Reject**.
+> **TalentFlow AI** is a production-grade enterprise recruitment and HR operating system designed to match top software platforms like **Workday**, **Greenhouse**, **Lever**, **Ashby**, and **SAP SuccessFactors**.
+>
+> It features a human-first business workflow interface, a dedicated **Candidate Portal**, an interactive **Autonomous AI Video Interviewer** with live side-by-side coding IDE, an interactive **Drag-and-Drop Candidate Kanban Pipeline**, **Offer Management**, **KYC & Background Verification**, and an **Employee AI Support Buddy**.
 
 ---
 
-## 🚀 Quick Start Guide
+## ✨ Enterprise UX Philosophy
+
+The system is engineered around **business actions**, not AI technical terminology:
+
+| Traditional AI Demo Labels | TalentFlow AI Business Terminology |
+| :--- | :--- |
+| `Resume Parsing Agent` | **Resume Analyzed & Structured** |
+| `ATS Agent` | **Skills & Experience Match Score (96%)** |
+| `Sub-domain Expert Agent` | **Domain Specialization Verified** |
+| `Interview AI Agent` | **Autonomous AI Video Interview** |
+| `Decision Agent` | **Hiring Verdict & Executive Summary** |
+| `KYC Agent` | **PAN / Passport Identity Compliance Check** |
+| `Onboarding Agent` | **IT Equipment & Access Provisioning** |
+
+---
+
+## 🚀 Core Features & Modules
+
+### 1. 🎙️ Candidate Portal & Autonomous AI Video Interviewer
+- **Public Career Portal**: Browse open positions by department, required skills, and experience range. Submit applications directly with instant resume parsing.
+- **Dual Stream AI Video Interview Room**:
+  - **Live AI Video Avatar**: Audio speech synthesis and real-time conversation feedback.
+  - **Candidate Webcam Stream**: Simulated face camera with real-time microphone audio wave visualizer.
+  - **Identity Verification Scanner**: Face and ID compliance scan before interview start.
+  - **Dynamic Q&A Engine**: Adaptive technical, architectural, and behavioral questions powered by Groq LLM API.
+  - **Side-by-Side Coding IDE**: Embedded live Python execution sandbox with runtime metrics, security checks, and code quality scoring.
+  - **Instant Scorecard Report**: Automated generation of Technical Depth, Communication, Problem Solving, Code Quality scores, Key Strengths, and Overall Hiring Verdict.
+
+### 2. 📊 Recruiter Pipeline Kanban Board
+- Interactive drag-and-drop candidate management across 9 business stages:
+  1. `Applied`
+  2. `Screen Candidates`
+  3. `Recruiter Review`
+  4. `Interview Scheduled`
+  5. `AI Interview Complete`
+  6. `Hiring Manager Review`
+  7. `Ready for Offer`
+  8. `KYC & BGV Check`
+  9. `Employee Onboarded`
+
+### 3. 👤 Candidate Profile & Match Analysis
+- Structured resume data view, skill fit radar, detected subdomains (distinguishing *Backend API Developers* from *Machine Learning Engineers*), and natural language executive verdict summaries.
+- One-click HR Approval / Rejection buttons with safeguard controls.
+
+### 4. 📄 Offer Management & KYC/BGV Compliance
+- Offer letter generator with compensation input, target joining date, digital signature preview, and PDF document generation.
+- Identity OCR check (PAN / Passport) and Background Verification audit logging.
+
+### 5. 🤖 Employee Portal & Autonomous AI Buddy
+- Onboarding checklist (MacBook Pro shipping, VPN key configuration, GitHub & Jira access).
+- 24/7 interactive AI Employee Buddy for leave requests, password resets, hardware requests, and HR policy queries with automatic ticket creation.
+
+---
+
+## 🛠️ Architecture & Tech Stack
+
+- **Frontend**: React 18, TypeScript, Vite, Tailwind CSS, Lucide Icons, Glassmorphic UI Design System.
+- **Backend**: FastAPI (Python), SQLAlchemy, SQLite / PostgreSQL.
+- **AI & LLM Engine**: Groq LLM API (`llama-3.3-70b-versatile`), Multi-Agent Graph Orchestrator.
+- **Authentication & Security**: RBAC, JWT, Audit Logging.
+
+---
+
+## 💻 Local Setup & Installation
 
 ### Prerequisites
-- Python 3.10+
 - Node.js 18+
+- Python 3.10+
 
-### 1. Backend Setup
+### 1. Backend Server Setup
 ```bash
 cd backend
 python -m venv venv
-.\venv\Scripts\activate # On Windows
+
+# On Windows:
+.\venv\Scripts\activate
+
+# Install dependencies:
 pip install -r requirements.txt
+
+# Seed database with sample jobs and candidates:
 python -m app.seed
+
+# Start FastAPI dev server:
 uvicorn app.main:app --reload --port 8000
 ```
+Backend API Documentation will be accessible at `http://localhost:8000/docs`.
 
-### 2. Frontend Setup
+### 2. Frontend Application Setup
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-
 Open `http://localhost:5173` in your browser.
 
 ---
 
+## 📤 How to Push Code to GitHub
+
+Follow these steps in your terminal to initialize and push this project to your GitHub repository:
+
+### Step 1: Initialize Git Repository (if not already done)
+```bash
+git init
+git add .
+git commit -m "feat: initial commit of TalentFlow AI Enterprise Recruitment OS"
+```
+
+### Step 2: Create a New GitHub Repository
+1. Go to [GitHub New Repository](https://github.com/new).
+2. Repository name: `TalentFlow-AI`
+3. Description: `Enterprise Multi-Agent Recruitment Operating System with AI Video Interviewer & Kanban Pipeline`
+4. Set visibility to **Public** or **Private** and click **Create repository**.
+
+### Step 3: Link Remote and Push Code
+Replace `<YOUR_GITHUB_USERNAME>` with your actual GitHub username:
+
+```bash
+git branch -M main
+git remote add origin https://github.com/<YOUR_GITHUB_USERNAME>/TalentFlow-AI.git
+git push -u origin main
+```
+
+---
+
 ## 📄 License
-MIT License. Created for TalentFlow-AI.
+
+Distributed under the **MIT License**. See `LICENSE` for details.
