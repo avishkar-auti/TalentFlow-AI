@@ -1,5 +1,5 @@
 import React from 'react';
-import { Bot, Sparkles, UserCheck, ShieldCheck, Code, MessageSquare, Cpu } from 'lucide-react';
+import { Bot, Sparkles, UserCheck, ShieldCheck, Code, MessageSquare, Cpu, Brain } from 'lucide-react';
 
 interface NavbarProps {
   activeView: string;
@@ -32,7 +32,7 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView, openJ
             activeView === 'hr' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <UserCheck className="w-3.5 h-3.5" /> HR / Recruiter Portal
+          <UserCheck className="w-3.5 h-3.5" /> HR / Recruiter Dashboard
         </button>
 
         <button
@@ -45,12 +45,21 @@ export const Navbar: React.FC<NavbarProps> = ({ activeView, setActiveView, openJ
         </button>
 
         <button
+          onClick={() => setActiveView('live-interview')}
+          className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
+            activeView === 'live-interview' ? 'bg-indigo-600 text-white shadow-md' : 'text-indigo-400 hover:text-indigo-200 font-extrabold'
+          }`}
+        >
+          <Brain className="w-3.5 h-3.5 text-indigo-400 animate-pulse" /> Live AI Interviewer (Agent 11)
+        </button>
+
+        <button
           onClick={() => setActiveView('candidate')}
           className={`flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-lg transition-all ${
             activeView === 'candidate' ? 'bg-indigo-600 text-white shadow-md' : 'text-slate-400 hover:text-slate-200'
           }`}
         >
-          <Code className="w-3.5 h-3.5" /> Candidate IDE
+          <Code className="w-3.5 h-3.5" /> Coding IDE (Agent 12)
         </button>
 
         <button

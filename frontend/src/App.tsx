@@ -4,11 +4,12 @@ import { StatsBar } from './components/StatsBar';
 import { AgentPipelineVisualizer } from './components/AgentPipelineVisualizer';
 import { HRDecisionModal } from './components/HRDecisionModal';
 import { CodingSandbox } from './components/CodingSandbox';
+import { LiveAIInterviewer } from './components/LiveAIInterviewer';
 import { AIBuddyChat } from './components/AIBuddyChat';
 import { OnboardingView } from './components/OnboardingView';
 import { JobModal } from './components/JobModal';
 import { fetchJobs, fetchApplications, fetchApplicationDetails } from './api/client';
-import { Sparkles, UserCheck, ShieldAlert, Cpu, CheckCircle2, Play, RefreshCw } from 'lucide-react';
+import { Sparkles, UserCheck, ShieldAlert, Cpu, CheckCircle2, Play, RefreshCw, Brain } from 'lucide-react';
 
 export function App() {
   const [activeView, setActiveView] = useState<string>('hr');
@@ -152,6 +153,16 @@ export function App() {
                         <button
                           onClick={() => {
                             setSelectedAppId(app.id);
+                            setActiveView('live-interview');
+                          }}
+                          className="px-3 py-1.5 bg-indigo-600/30 hover:bg-indigo-600 text-indigo-200 font-bold rounded-lg border border-indigo-500/40 transition-all"
+                        >
+                          🎙️ Take AI Interview
+                        </button>
+
+                        <button
+                          onClick={() => {
+                            setSelectedAppId(app.id);
                             setActiveView('pipeline');
                           }}
                           className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold rounded-lg transition-all"
@@ -213,6 +224,9 @@ export function App() {
             {appDetails && <AgentPipelineVisualizer appDetails={appDetails} />}
           </div>
         )}
+
+        {/* LIVE AI INTERVIEWER VIEW */}
+        {activeView === 'live-interview' && <LiveAIInterviewer />}
 
         {/* CANDIDATE IDE VIEW */}
         {activeView === 'candidate' && <CodingSandbox />}
