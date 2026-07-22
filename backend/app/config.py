@@ -5,7 +5,7 @@ class Settings(BaseSettings):
     PROJECT_NAME: str = "TalentFlow-AI"
     API_V1_STR: str = "/api/v1"
     SECRET_KEY: str = "talentflow_secret_key_super_secure_2026_production"
-    GROQ_API_KEY: str = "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"
+    GROQ_API_KEY: str = "key"
     DATABASE_URL: str = "sqlite:///./talentflow.db"
 
     class Config:
